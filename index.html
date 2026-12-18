@@ -10,23 +10,23 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/site-shell.css">
     <script src="./js/main.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
 
     <header class="site-header">
-            <a class="brand" href="./index.html" aria-label="Minecraft home">
-            <span class="brand-mark" aria-hidden="true">M</span>
-            <span class="brand-name">MINECRAFT</span>
+        <a class="brand" href="./index.html" aria-label="Minecraft home">
+            <span class="brand-mark" aria-hidden="true">▦</span>
+            <span class="brand-name">MINECRAFT<small>BUILD YOUR WORLD</small></span>
         </a>
         <nav class="main-nav" aria-label="Main navigation">
-            <a href="./pages/about1.html">About</a>
-            <a href="./pages/facts.html">Updates</a>
-            <a href="./pages/gallery2.html">Gallery</a>
-            <a href="./pages/contacts.html">Contact</a>
+            <a href="./index.html" aria-current="page">Home</a>
+            <a href="./pages/facts.html">Facts</a>
+            <a href="./pages/gallery2.html">Mobs</a>
+            <a href="./pages/history.html">History</a>
         </nav>
-        <a class="header-cta" href="./pages/about1.html">Explore <span aria-hidden="true">↗</span></a>
     </header>
 
     <main id="main">
@@ -146,9 +146,23 @@
     </main>
 
     <footer class="site-footer">
-        <a class="brand footer-brand" href="./index.html"><span class="brand-mark" aria-hidden="true">M</span><span class="brand-name">MINECRAFT</span></a>
-        <p>An unofficial fan-made guide to the world of Minecraft.</p>
-        <span class="footer-credit">Minecraft is a trademark of Mojang Studios. <span aria-hidden="true">✦</span></span>
+        <div class="footer-main">
+            <div>
+                <a class="brand" href="./index.html" aria-label="Minecraft home">
+                    <span class="brand-mark" aria-hidden="true">▦</span>
+                    <span class="brand-name">MINECRAFT<small>BUILD YOUR WORLD</small></span>
+                </a>
+                <p class="footer-note">A world where every block opens up a new adventure.</p>
+            </div>
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="./index.html">Home</a>
+                <a href="./pages/facts.html">Facts</a>
+                <a href="./pages/gallery2.html">Mobs</a>
+                <a href="./pages/history.html">History</a>
+                <a href="./pages/contacts.html">Contact</a>
+            </nav>
+        </div>
+        <p class="copyright">An educational fan site about Minecraft. Minecraft is a trademark of Mojang Studios.</p>
     </footer>
    
     
