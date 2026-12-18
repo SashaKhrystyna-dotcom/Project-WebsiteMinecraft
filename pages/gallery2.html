@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#171717">
+	<meta name="description" content="Meet Minecraft mobs: explore images and read short descriptions of your favorite creatures.">
+	<title>Minecraft Mobs — Gallery</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			color-scheme: dark;
+			--ink: #171717;
+			--panel: #242424;
+			--panel-light: #303030;
+			--green: #3c8527;
+			--green-bright: #62b83f;
+			--lime: #8bc34a;
+			--cream: #f3f1e8;
+			--muted: #b7b7ad;
+			--line: rgba(255, 255, 255, .12);
+		}
+
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body {
+			margin: 0;
+			background: var(--ink);
+			color: var(--cream);
+			font-family: "Noto Sans", Arial, sans-serif;
+			line-height: 1.55;
+		}
+		a { color: inherit; }
+		.site-header {
+			position: relative;
+			z-index: 2;
+			display: flex;
+			min-height: 76px;
+			align-items: center;
+			justify-content: space-between;
+			gap: 24px;
+			padding: 12px clamp(20px, 6vw, 88px);
+			background: #111;
+			border-bottom: 4px solid #343434;
+			box-shadow: 0 4px 0 rgba(0, 0, 0, .35);
+		}
+		.brand {
+			display: inline-flex;
+			align-items: center;
+			gap: 12px;
+			color: white;
+			text-decoration: none;
+		}
+		.brand-mark {
+			display: grid;
+			width: 42px;
+			height: 42px;
+			place-items: center;
+			background: linear-gradient(135deg, #76b82a 0 45%, #4b8b25 45% 100%);
+			border: 3px solid #a8d95b;
+			box-shadow: 4px 4px 0 #294b19;
+			font-size: 23px;
+		}
+		.brand-name {
+			font-size: 18px;
+			font-weight: 1000;
+			letter-spacing: 1.2px;
+			line-height: 1.05;
+			text-shadow: 2px 3px 0 #000;
+		}
+		.brand-name small {
+			display: block;
+			margin-top: 5px;
+			color: #a6d36a;
+			font-size: 9px;
+			letter-spacing: 2px;
+		}
+		.main-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+		.main-nav a {
+			padding: 9px 13px;
+			color: #eee;
+			font-size: 13px;
+			font-weight: 800;
+			letter-spacing: .5px;
+			text-decoration: none;
+			text-transform: uppercase;
+			transition: color .2s, background .2s;
+		}
+		.main-nav a:hover, .main-nav a[aria-current="page"] {
+			color: #fff;
+			background: var(--green);
+		}
+
+		.hero {
+			position: relative;
+			overflow: hidden;
+			padding: clamp(58px, 9vw, 112px) 20px 72px;
+			text-align: center;
+			background:
+				linear-gradient(180deg, rgba(15, 25, 16, .45), #171717 100%),
+				linear-gradient(135deg, #294a26, #506f35 48%, #273c27);
+			border-bottom: 8px solid #3d622b;
+		}
+		.hero::before, .hero::after {
+			position: absolute;
+			width: 72px;
+			height: 72px;
+			content: "";
+			background: rgba(143, 190, 86, .13);
+			transform: rotate(45deg);
+		}
+		.hero::before { top: 20px; left: 9%; }
+		.hero::after { right: 10%; bottom: 30px; width: 110px; height: 110px; }
+		.hero-content { position: relative; z-index: 1; max-width: 820px; margin: auto; }
+		.eyebrow {
+			display: inline-block;
+			margin: 0 0 13px;
+			color: #c1e49a;
+			font-size: 12px;
+			font-weight: 900;
+			letter-spacing: 3px;
+			text-transform: uppercase;
+		}
+		h1 {
+			margin: 0;
+			color: #fff;
+			font-size: clamp(40px, 8vw, 76px);
+			font-weight: 1000;
+			letter-spacing: -2px;
+			line-height: .98;
+			text-shadow: 0 5px 0 #31531f, 0 9px 0 rgba(0, 0, 0, .4);
+			text-transform: uppercase;
+		}
+		.hero p {
+			max-width: 610px;
+			margin: 24px auto 0;
+			color: #e5e9dd;
+			font-size: clamp(15px, 2vw, 18px);
+		}
+		.hero-count {
+			display: inline-block;
+			margin-top: 26px;
+			padding: 8px 15px;
+			background: rgba(0, 0, 0, .35);
+			border: 1px solid rgba(255, 255, 255, .2);
+			color: #d3efb1;
+			font-size: 12px;
+			font-weight: 900;
+			letter-spacing: 1.5px;
+			text-transform: uppercase;
+		}
+
+		.gallery-wrap { max-width: 1320px; margin: 0 auto; padding: 56px clamp(18px, 5vw, 64px) 82px; }
+		.section-heading {
+			display: flex;
+			align-items: end;
+			justify-content: space-between;
+			gap: 16px;
+			margin-bottom: 25px;
+		}
+		.section-heading h2 {
+			margin: 0;
+			font-size: clamp(24px, 4vw, 34px);
+			font-weight: 1000;
+			letter-spacing: .5px;
+			text-transform: uppercase;
+		}
+		.section-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+		.mob-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+		.mob-card {
+			overflow: hidden;
+			background: var(--panel);
+			border: 1px solid var(--line);
+			border-bottom: 5px solid #111;
+			box-shadow: 0 5px 14px rgba(0, 0, 0, .22);
+			transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+		}
+		.mob-card:hover {
+			transform: translateY(-5px);
+			border-bottom-color: var(--green-bright);
+			box-shadow: 0 12px 24px rgba(0, 0, 0, .35);
+		}
+		.mob-image {
+			display: grid;
+			height: clamp(220px, 21vw, 280px);
+			padding: 12px;
+			place-items: center;
+			overflow: hidden;
+			background:
+				linear-gradient(135deg, rgba(255,255,255,.035) 25%, transparent 25%) 0 0 / 24px 24px,
+				linear-gradient(315deg, rgba(255,255,255,.035) 25%, transparent 25%) 0 0 / 24px 24px,
+				#353a32;
+			border-bottom: 1px solid var(--line);
+		}
+		.mob-image img {
+			display: block;
+			width: auto;
+			height: auto;
+			max-width: 100%;
+			max-height: 100%;
+			object-fit: contain;
+			object-position: center;
+			image-rendering: pixelated;
+			transform-origin: center bottom;
+			animation: mob-idle 2.4s ease-in-out infinite;
+		}
+		.mob-card:nth-child(4n + 2) .mob-image img { animation-delay: -.6s; }
+		.mob-card:nth-child(4n + 3) .mob-image img { animation-delay: -1.2s; }
+		.mob-card:nth-child(4n + 4) .mob-image img { animation-delay: -1.8s; }
+		.mob-card:hover .mob-image img { animation-play-state: paused; }
+		@keyframes mob-idle {
+			0%, 100% { transform: translateY(0); }
+			50% { transform: translateY(-4px); }
+		}
+		.mob-info { padding: 16px 17px 19px; }
+		.mob-type {
+			display: inline-block;
+			margin-bottom: 8px;
+			color: #a6d86e;
+			font-size: 10px;
+			font-weight: 900;
+			letter-spacing: 1.5px;
+			text-transform: uppercase;
+		}
+		.mob-info h3 { margin: 0 0 7px; color: #fff; font-size: 19px; line-height: 1.2; }
+		.mob-info p { margin: 0; color: #c5c5bd; font-size: 13px; line-height: 1.55; }
+
+		.site-footer {
+			padding: 34px clamp(20px, 6vw, 88px) 22px;
+			background: #101010;
+			border-top: 5px solid #385c28;
+		}
+		.footer-main { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1320px; margin: 0 auto; }
+		.footer-note { max-width: 420px; margin: 12px 0 0; color: #aaa; font-size: 12px; }
+		.footer-links { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+		.footer-links a { color: #ddd; font-size: 12px; font-weight: 700; text-decoration: none; }
+		.footer-links a:hover { color: #a6d86e; }
+		.copyright { max-width: 1320px; margin: 26px auto 0; padding-top: 16px; border-top: 1px solid var(--line); color: #777; font-size: 11px; }
+
+		@media (max-width: 960px) {
+			.mob-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+			.site-header { padding-right: 22px; padding-left: 22px; }
+		}
+		@media (max-width: 700px) {
+			.site-header { flex-direction: column; gap: 12px; padding-top: 15px; padding-bottom: 14px; }
+			.main-nav { justify-content: center; gap: 2px; }
+			.main-nav a { padding: 8px 9px; font-size: 11px; }
+			.hero { padding-top: 66px; padding-bottom: 57px; }
+			.section-heading { align-items: start; flex-direction: column; }
+			.mob-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+			.mob-image { height: 220px; }
+			.mob-info { padding: 13px; }
+			.mob-info h3 { font-size: 17px; }
+			.mob-info p { font-size: 12px; }
+			.footer-main { align-items: start; flex-direction: column; }
+		}
+		@media (max-width: 380px) {
+			.mob-grid { grid-template-columns: 1fr; }
+			.mob-image { height: 240px; }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			*, *::before, *::after {
+				scroll-behavior: auto !important;
+				transition-duration: .01ms !important;
+				animation-duration: .01ms !important;
+				animation-iteration-count: 1 !important;
+			}
+		}
+	</style>
+</head>
+<body>	<header class="site-header">
+		<a class="brand" href="../index.html" aria-label="Minecraft — home page">
+			<span class="brand-mark" aria-hidden="true">▦</span>
+			<span class="brand-name">MINECRAFT<small>BUILD YOUR WORLD</small></span>
+		</a>
+		<nav class="main-nav" aria-label="Main navigation">
+			<a href="../index.html">Home</a>
+			<a href="about1.html">About</a>
+			<a href="facts.html">Facts</a>
+			<a href="gallery2.html" aria-current="page">Mobs</a>
+			<a href="contacts.html">Contact</a>
+		</nav>
+	</header>
+
+	<main>
+		<section class="hero" aria-labelledby="page-title">
+			<div class="hero-content">
+				<p class="eyebrow">Who’s hiding beyond the next hill?</p>
+				<h1 id="page-title">Minecraft Mobs</h1>
+				<p>From peaceful villagers to dangerous creatures, meet the mobs that make every adventure unique.</p>
+			</div>
+		</section>
+
+		<section class="gallery-wrap" aria-labelledby="gallery-title">
+			<div class="section-heading">
+				<h2 id="gallery-title">Meet the inhabitants of the world</h2>
+				<p>Hover over a card for a closer look</p>
+			</div>
+			<div class="mob-grid">
+				<article class="mob-card">
+					<div class="mob-image"><img src="https://minecraft.wiki/images/Creeper_JE3_BE1.png?40005" alt="Minecraft Creeper" loading="eager" decoding="async"></div>
+					<div class="mob-info"><span class="mob-type">Hostile</span><h3>Creeper</h3><p>It sneaks up quietly and explodes near players. Keep your distance!</p></div>
+				</article>
+				<article class="mob-card">
+					<div class="mob-image"><img src="https://minecraft.wiki/images/Zombie_JE5_BE2.png?d709c" alt="Minecraft Zombie" loading="eager" decoding="async"></div>
+					<div class="mob-info"><span class="mob-type">Hostile</span><h3>Zombie</h3><p>An undead creature that comes out at night and heads straight for players.</p></div>
+				</article>
+				<article class="mob-card">
+					<div class="mob-image"><img src="https://minecraft.wiki/images/Lefthandedskeleton.png?2221f" alt="Minecraft Skeleton" loading="eager" decoding="async"></div>
+					<div class="mob-info"><span class="mob-type">Hostile</span><h3>Skeleton</h3><p>An archer that attacks players from a distance.</p></div>
+				</article>
+				<article class="mob-card">
+					<div class="mob-image"><img src="https://minecraft.wiki/images/Spider_JE5_BE4.png?b090e" alt="Minecraft Spider" loading="eager" decoding="async"></div>
+					<div class="mob-info"><span class="mob-type">Hostile</span><h3>Spider</h3><p>Climbs walls with ease and hunts players in the dark.</p></div>
+				</article>
+				<article class="mob-card">
+					<div class="mob-image"><img src="https://minecraft.wiki/images/Enderman_JE3.png?c6308" alt="Minecraft Enderman" loading="eager" decoding="async"></div>
+					<div class="mob-info"><span class="mob-type">Neutral</span><h3>Enderman</h3><p>Teleports and carries blocks. Whatever you do, don't look it in the eyes!</p></div>
+				</article>
+				<article class="mob-card">
+					<div class="mob-image"><img src="https://minecraft.wiki/images/Drowned_JE2.png?408ba" alt="Minecraft Drowned" loading="eager" decoding="async"></div>
+					<div class="mob-info"><span class="mob-type">Hostile</span><h3>Drowned</h3><p>An underwater zombie that can wield a trident and attack swimmers.</p></div>
+				</article>
+				<article class="mob-card">
+					<div class="mob-image"><img src="https://minecraft.wiki/images/Slime_JE3_BE2.png?5b6a7" alt="Minecraft Slime" loading="eager" decoding="async"></div>
+					<div class="mob-info"><span class="mob-type">Hostile</span><h3>Slime</h3><p>Jumps at players and splits into smaller slimes when defeated.</p></div>
+				</article>
+				<article class="mob-card">
+					<div class="mob-image"><img src="https://minecraft.wiki/images/Plains_Villager_Base_JE2.png?a2fcc" alt="Minecraft Villager" loading="eager" decoding="async"></div>
+					<div class="mob-info"><span class="mob-type">Passive</span><h3>Villager</h3><p>Lives in villages, practices a profession, and trades useful items.</p></div>
+				</article>
+				<article class="mob-card">
+					<div class="mob-image"><img src="https://minecraft.wiki/images/Iron_Golem_JE2_BE2.png?2cd73" alt="Minecraft Iron Golem" loading="eager" decoding="async"></div>
+					<div class="mob-info"><span class="mob-type">Guardian</span><h3>Iron Golem</h3><p>A powerful village guardian that bravely fights off hostile mobs.</p></div>
+				</article>
+				<article class="mob-card">
+					<div class="mob-image"><img src="https://minecraft.wiki/images/Wolf_JE2_BE2.png?ee46e" alt="Minecraft Wolf" loading="eager" decoding="async"></div>
+					<div class="mob-info"><span class="mob-type">Tameable</span><h3>Wolf</h3><p>A loyal companion. Tame it with a bone and it will join your adventures.</p></div>
+				</article>
+				<article class="mob-card">
+					<div class="mob-image"><img src="https://minecraft.wiki/images/Jellie_Cat.png?e5d99" alt="Minecraft Cat" loading="eager" decoding="async"></div>
+					<div class="mob-info"><span class="mob-type">Passive</span><h3>Cat</h3><p>Found in villages, cats keep creepers away and make cozy companions.</p></div>
+				</article>
+				<article class="mob-card">
+					<div class="mob-image"><img src="https://minecraft.wiki/images/Bee_JE1.gif?69ac5" alt="Minecraft Bee" loading="eager" decoding="async"></div>
+					<div class="mob-info"><span class="mob-type">Neutral</span><h3>Bee</h3><p>Collects nectar from flowers and helps pollinate nearby crops.</p></div>
+				</article>
+				<article class="mob-card">
+					<div class="mob-image"><img src="https://minecraft.wiki/images/Axolotl_Idle_Floor_Underwater.gif?20bba" alt="Minecraft Axolotl" loading="eager" decoding="async"></div>
+					<div class="mob-info"><span class="mob-type">Aquatic</span><h3>Axolotl</h3><p>A friendly aquatic mob that can help you in underwater battles.</p></div>
+				</article>
+				<article class="mob-card">
+					<div class="mob-image"><img src="https://minecraft.wiki/images/Fox_JE1_BE1.png?ebd36" alt="Minecraft Fox" loading="eager" decoding="async"></div>
+					<div class="mob-info"><span class="mob-type">Passive</span><h3>Fox</h3><p>A nimble taiga dweller that roams at night and can pick up items.</p></div>
+				</article>
+				<article class="mob-card">
+					<div class="mob-image"><img src="https://minecraft.wiki/images/Panda_JE1_BE1.png?31d00" alt="Minecraft Panda" loading="eager" decoding="async"></div>
+					<div class="mob-info"><span class="mob-type">Passive</span><h3>Panda</h3><p>A gentle mob from bamboo jungles with a serious love of bamboo.</p></div>
+				</article>
+				<article class="mob-card">
+					<div class="mob-image"><img src="https://minecraft.wiki/images/Temperate_Pig_JE4_BE2.png?c550c" alt="Minecraft Pig" loading="eager" decoding="async"></div>
+					<div class="mob-info"><span class="mob-type">Passive</span><h3>Pig</h3><p>A friendly farm animal that can be ridden with a saddle.</p></div>
+				</article>
+				<article class="mob-card">
+					<div class="mob-image"><img src="https://minecraft.wiki/images/Cow_JE7_BE4.png?3de94" alt="Minecraft Cow" loading="eager" decoding="async"></div>
+					<div class="mob-info"><span class="mob-type">Passive</span><h3>Cow</h3><p>A helpful farm animal that provides milk and leather.</p></div>
+				</article>
+				<article class="mob-card">
+					<div class="mob-image"><img src="https://minecraft.wiki/images/White_Sheep_JE5.png?a5000" alt="Minecraft Sheep" loading="eager" decoding="async"></div>
+					<div class="mob-info"><span class="mob-type">Passive</span><h3>Sheep</h3><p>Shear its wool and dye it in a variety of colors.</p></div>
+				</article>
+				<article class="mob-card">
+					<div class="mob-image"><img src="https://minecraft.wiki/images/Red_Mooshroom_JE5_BE3.png?de6c9" alt="Minecraft Mooshroom" loading="eager" decoding="async"></div>
+					<div class="mob-info"><span class="mob-type">Passive</span><h3>Mooshroom</h3><p>A mushroom-covered cow found in mushroom fields. Milk it with a bowl for stew.</p></div>
+				</article>
+				<article class="mob-card">
+					<div class="mob-image"><img src="https://minecraft.wiki/images/Ender_Dragon_JE1_BE1.png?69608" alt="Minecraft Ender Dragon" loading="eager" decoding="async"></div>
+					<div class="mob-info"><span class="mob-type">Boss</span><h3>Ender Dragon</h3><p>The mighty boss of the End and the ultimate challenge for brave players.</p></div>
+				</article>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="footer-main">
+			<div>
+				<a class="brand" href="../index.html" aria-label="Minecraft — back to home">
+					<span class="brand-mark" aria-hidden="true">▦</span>
+					<span class="brand-name">MINECRAFT<small>BUILD YOUR WORLD</small></span>
+				</a>
+				<p class="footer-note">A world where every block opens up a new adventure.</p>
+			</div>
+			<nav class="footer-links" aria-label="Footer navigation">
+				<a href="../index.html">Home</a>
+				<a href="about1.html">About</a>
+				<a href="facts.html">Facts</a>
+				<a href="contacts.html">Contact</a>
+			</nav>
+		</div>
+		<p class="copyright">An educational fan site about Minecraft. Minecraft is a trademark of Mojang Studios.</p>
+	</footer>
+</body>
+</html>
