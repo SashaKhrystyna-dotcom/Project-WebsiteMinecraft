@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft World Facts</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --lime: #78ba43;
+            --green: #315d30;
+            --deep-green: #1b311c;
+            --charcoal: #111512;
+            --stone: #242825;
+            --cream: #e8e6dc;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--cream);
+            background:
+                linear-gradient(rgba(13, 18, 14, .82), rgba(13, 18, 14, .95)),
+                repeating-linear-gradient(90deg, #171b18 0 48px, #1d211d 48px 96px);
+            font-family: "Press Start 2P", "Courier New", monospace;
+            line-height: 1.7;
+            -webkit-font-smoothing: none;
+            text-rendering: geometricPrecision;
+        }
+
+        .pixel-shell {
+            border: 4px solid #050705;
+            box-shadow: 0 8px 0 #050705, inset 0 0 0 2px rgba(255, 255, 255, .08);
+        }
+
+        .site-header {
+            background: rgba(17, 21, 18, .96);
+            border-bottom: 4px solid #050705;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: "Press Start 2P", "Courier New", monospace;
+        }
+
+        .creeper-face {
+            width: 38px;
+            height: 38px;
+            background:
+                linear-gradient(90deg, transparent 24%, #111 24% 42%, transparent 42% 58%, #111 58% 76%, transparent 76%),
+                linear-gradient(#78ba43 0 28%, #111 28% 42%, #78ba43 42% 58%, #111 58% 72%, #78ba43 72%);
+            border: 3px solid #050705;
+            image-rendering: pixelated;
+        }
+
+        .hero {
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, rgba(11, 15, 12, .96) 0%, rgba(11, 15, 12, .72) 52%, rgba(11, 15, 12, .18) 100%),
+                url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXO27w4DUQMJMtMvH8RGzM58s4-GFpiHPFQH6O1nxcBA&s=10") center / cover no-repeat;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            right: -70px;
+            bottom: -95px;
+            width: 430px;
+            height: 430px;
+            opacity: .95;
+            transform: rotate(45deg);
+            background:
+                linear-gradient(135deg, #4f7f39 25%, transparent 25%),
+                linear-gradient(45deg, #7aa54e 25%, #315d30 25% 50%, #263f27 50% 75%, #4f7f39 75%);
+            background-size: 56px 56px;
+            border: 8px solid #111;
+            box-shadow: 28px 28px 0 rgba(0, 0, 0, .22);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 650px;
+        }
+
+        .eyebrow {
+            color: #a6d96f;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-family: "Press Start 2P", "Courier New", monospace;
+        }
+
+        h1 {
+            max-width: 720px;
+            font-family: "Press Start 2P", "Courier New", monospace;
+            font-size: clamp(2.75rem, 7vw, 5.25rem);
+            line-height: 1.08;
+            letter-spacing: 0;
+            text-transform: uppercase;
+            text-shadow: 5px 5px 0 #050705;
+        }
+
+        .fact-card {
+            height: 100%;
+            min-height: 220px;
+            padding: 28px;
+            background: #1a1f1b;
+            border: 3px solid #050705;
+            box-shadow: 8px 8px 0 #050705;
+        }
+
+        .fact-card h3,
+        .fact-card p,
+        .fact-card .text-secondary-emphasis {
+            color: #ffffff !important;
+        }
+
+        .fact-card h3 {
+            line-height: 1.5;
+        }
+
+        .fact-card p {
+            line-height: 1.9;
+        }
+
+        .fact-number {
+            display: block;
+            color: var(--lime);
+            font-family: "Press Start 2P", "Courier New", monospace;
+            font-size: 2.5rem;
+            line-height: 1.25;
+        }
+
+        .section-title {
+            font-family: "Press Start 2P", "Courier New", monospace;
+            letter-spacing: 0;
+            line-height: 1.35;
+            text-transform: uppercase;
+            text-shadow: 3px 3px 0 #050705;
+        }
+
+        .world-panel {
+            background: #202521;
+            border: 4px solid #050705;
+            box-shadow: 10px 10px 0 #050705;
+        }
+
+        .comment-card {
+            height: 100%;
+            padding: 22px;
+            background: #202521;
+            border: 3px solid #050705;
+            box-shadow: 6px 6px 0 #050705;
+        }
+
+        .comment-card p,
+        .comment-card strong,
+        .comment-card span {
+            color: #ffffff;
+        }
+
+        .rating {
+            color: #a6d96f !important;
+            letter-spacing: 3px;
+            font-size: 1rem;
+        }
+
+        .block-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+        }
+
+        .block {
+            aspect-ratio: 1;
+            border: 3px solid #111;
+            background: #5d8d45;
+            box-shadow: inset -8px -8px 0 rgba(0, 0, 0, .18), inset 8px 8px 0 rgba(255, 255, 255, .08);
+        }
+
+        .block:nth-child(3n) { background: #a78b62; }
+        .block:nth-child(4n) { background: #6f7471; }
+
+        @media (max-width: 767px) {
+            .hero { min-height: 460px; }
+            .hero::after {
+                width: 250px;
+                height: 250px;
+                right: -130px;
+                bottom: -90px;
+            }
+            .block-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header py-3">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="brand">
+                <span class="creeper-face" aria-hidden="true"></span>
+                <span>Minecraft World</span>
+            </div>
+            <span class="d-none d-sm-inline text-uppercase fw-bold small" style="color:#9da49e; letter-spacing:2px;">Explore · Build · Survive</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container py-5">
+                <div class="hero-content">
+                    <p class="eyebrow mb-3">A world made from blocks</p>
+                    <h1 class="mb-4">Create your own adventure</h1>
+                    <p class="lead mb-0" style="max-width: 560px; color:#d7ddd7;">
+                        Cross endless terrain, uncover hidden caves, and turn every block into part of a story that is entirely yours.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container py-lg-4">
+                <div class="text-center mb-5">
+                    <p class="eyebrow mb-2">Obscure facts</p>
+                    <h2 class="section-title mb-3">The weirdest things in Minecraft</h2>
+                    <p class="mx-auto mb-0" style="max-width: 650px; color:#c3c9c3;">
+                        Bugs, strange mobs, abandoned ideas, and wonderfully unnecessary details.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+                    <article class="col-md-6 col-lg-4">
+                        <div class="fact-card">
+                            <span class="fact-number">01</span>
+                            <h3 class="h5 mt-3 text-uppercase fw-bold">Squids used to produce milk</h3>
+                            <p class="mb-0 text-secondary-emphasis">In an old bug, a squid could be milked with a bucket. Jens Bergensten said he accidentally copied parts of the cow's code.</p>
+                        </div>
+                    </article>
+                    <article class="col-md-6 col-lg-4">
+                        <div class="fact-card">
+                            <span class="fact-number">02</span>
+                            <h3 class="h5 mt-3 text-uppercase fw-bold">Squids could technically fly</h3>
+                            <p class="mb-0 text-secondary-emphasis">Their movement system once caused them to launch out of water because of a client-side bug.</p>
+                        </div>
+                    </article>
+                    <article class="col-md-6 col-lg-4">
+                        <div class="fact-card">
+                            <span class="fact-number">03</span>
+                            <h3 class="h5 mt-3 text-uppercase fw-bold">Tropical fish variants</h3>
+                            <p class="mb-0 text-secondary-emphasis">A massive number of 3,584 combinations give tropical fish thousands of possible appearances.</p>
+                        </div>
+                    </article>
+                    <article class="col-md-6 col-lg-4">
+                        <div class="fact-card">
+                            <span class="fact-number">04</span>
+                            <h3 class="h5 mt-3 text-uppercase fw-bold">Dirt slabs existed</h3>
+                            <p class="mb-0 text-secondary-emphasis">Dirt slabs appeared in an old Survival Test version but never made it into the finished game.</p>
+                        </div>
+                    </article>
+                    <article class="col-md-6 col-lg-4">
+                        <div class="fact-card">
+                            <span class="fact-number">05</span>
+                            <h3 class="h5 mt-3 text-uppercase fw-bold">The original game had gears</h3>
+                            <p class="mb-0 text-secondary-emphasis">Gears were an early experimental feature before redstone became Minecraft's main machinery system.</p>
+                        </div>
+                    </article>
+                    <article class="col-md-6 col-lg-4">
+                        <div class="fact-card">
+                            <span class="fact-number">06</span>
+                            <h3 class="h5 mt-3 text-uppercase fw-bold">Signs can lose their glow</h3>
+                            <p class="mb-0 text-secondary-emphasis">An ink sac can remove the glowing effect from a text sign, revoking its glow privileges.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5" style="background:#101411; border-top:4px solid #050705;">
+            <div class="container py-lg-4">
+                <div class="text-center mb-5">
+                    <p class="eyebrow mb-2">Player notes</p>
+                    <h2 class="section-title mb-3">What explorers are saying</h2>
+                </div>
+
+                <div class="row g-4 justify-content-center">
+                    <article class="col-md-6 col-lg-4">
+                        <div class="comment-card">
+                            <div class="rating mb-3" aria-label="5 out of 5 stars">★★★★★</div>
+                            <p class="mb-3">“The flying squid fact is the most cursed thing I have learned all day.”</p>
+                            <strong class="small text-uppercase">— Alex R.</strong>
+                        </div>
+                    </article>
+                    <article class="col-md-6 col-lg-4">
+                        <div class="comment-card">
+                            <div class="rating mb-3" aria-label="4 out of 5 stars">★★★★☆</div>
+                            <p class="mb-3">“I cannot believe dirt slabs were once real. We deserved them.”</p>
+                            <strong class="small text-uppercase">— BlockSmith</strong>
+                        </div>
+                    </article>
+                    <article class="col-md-6 col-lg-4">
+                        <div class="comment-card">
+                            <div class="rating mb-3" aria-label="5 out of 5 stars">★★★★★</div>
+                            <p class="mb-3">“3,584 fish variants means I will never complain about my inventory again.”</p>
+                            <strong class="small text-uppercase">— CaveDweller</strong>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container py-lg-4">
+                <div class="text-center mb-5">
+                    <p class="eyebrow mb-2">More obscure facts</p>
+                    <h2 class="section-title mb-3">Strange mobs and specific details</h2>
+                </div>
+
+                <div class="row g-4">
+                    <article class="col-md-6 col-lg-4">
+                        <div class="fact-card">
+                            <span class="fact-number">07</span>
+                            <h3 class="h5 mt-3 text-uppercase fw-bold">Brown Mooshrooms</h3>
+                            <p class="mb-0 text-secondary-emphasis">A brown Mooshroom can produce different suspicious stews depending on the flower fed to it.</p>
+                        </div>
+                    </article>
+                    <article class="col-md-6 col-lg-4">
+                        <div class="fact-card">
+                            <span class="fact-number">08</span>
+                            <h3 class="h5 mt-3 text-uppercase fw-bold">Lightning makes witches</h3>
+                            <p class="mb-0 text-secondary-emphasis">A lightning strike can transform a villager into a witch.</p>
+                        </div>
+                    </article>
+                    <article class="col-md-6 col-lg-4">
+                        <div class="fact-card">
+                            <span class="fact-number">09</span>
+                            <h3 class="h5 mt-3 text-uppercase fw-bold">Shulkers can be dyed</h3>
+                            <p class="mb-0 text-secondary-emphasis">In Bedrock Edition, shulkers can be dyed with the same dyes used for other blocks and items.</p>
+                        </div>
+                    </article>
+                    <article class="col-md-6 col-lg-4">
+                        <div class="fact-card">
+                            <span class="fact-number">10</span>
+                            <h3 class="h5 mt-3 text-uppercase fw-bold">Shears can disarm tripwires</h3>
+                            <p class="mb-0 text-secondary-emphasis">Breaking tripwire with shears does not activate it, even though it is normally connected to redstone.</p>
+                        </div>
+                    </article>
+                    <article class="col-md-6 col-lg-4">
+                        <div class="fact-card">
+                            <span class="fact-number">11</span>
+                            <h3 class="h5 mt-3 text-uppercase fw-bold">Wardens can be stopped</h3>
+                            <p class="mb-0 text-secondary-emphasis">A name tag can prevent a Warden from digging back underground.</p>
+                        </div>
+                    </article>
+                    <article class="col-md-6 col-lg-4">
+                        <div class="fact-card">
+                            <span class="fact-number">12</span>
+                            <h3 class="h5 mt-3 text-uppercase fw-bold">Netherite has dark handles</h3>
+                            <p class="mb-0 text-secondary-emphasis">Netherite tools have visually different handles from the other tool tiers.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-4" style="background:#090b09; border-top:4px solid #050705;">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 small">
+            <span style="color:#ffffff;">MINECRAFT WORLD</span>
+            <span style="color:#9da49e;">One block at a time.</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+</body>
+</html>

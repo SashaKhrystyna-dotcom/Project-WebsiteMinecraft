@@ -3,11 +3,153 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <meta name="theme-color" content="#17251c">
+    <meta name="description" content="Explore Minecraft: build, gather resources, and make every world your own.">
+    <title>Minecraft — Build Your Own World</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/main.js" defer></script>
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+            <a class="brand" href="./index.html" aria-label="Minecraft home">
+            <span class="brand-mark" aria-hidden="true">M</span>
+            <span class="brand-name">MINECRAFT</span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="./pages/about1.html">About</a>
+            <a href="./pages/facts.html">Updates</a>
+            <a href="./pages/gallery2.html">Gallery</a>
+            <a href="./pages/contacts.html">Contact</a>
+        </nav>
+        <a class="header-cta" href="./pages/about1.html">Explore <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="main">
+        <section class="hero-carousel" data-carousel aria-label="Featured Minecraft stories">
+            <div class="carousel-track" aria-live="polite">
+                <article class="carousel-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 3">
+                    <div class="slide-copy">
+                        <p class="eyebrow"><span class="eyebrow-dot"></span> Make it your world</p>
+                        <h1>Build beyond<br><span>the ordinary</span></h1>
+                        <p class="hero-description">Start with a few blocks. Turn them into a home, a kingdom, or anything you can imagine.</p>
+                        <a class="button button-primary" href="./pages/about1.html">Discover Minecraft <span aria-hidden="true">→</span></a>
+                    </div>
+                    <div class="slide-image">
+                        <img src="https://img.youtube.com/vi/r6Ja2ZxWbRE/maxresdefault.jpg" alt="Official Minecraft trailer showing a colorful block-built world" fetchpriority="high" decoding="async">
+                    </div>
+                </article>
+                <article class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 3" hidden>
+                    <div class="slide-copy">
+                        <p class="eyebrow"><span class="eyebrow-dot"></span> Minecraft Marketplace</p>
+                        <h2>Find your next<br><span>adventure</span></h2>
+                        <p class="hero-description">Discover community creations, character packs, and fresh ways to customize your world.</p>
+                        <a class="button button-primary" href="https://www.minecraft.net/en-us/marketplace" target="_blank" rel="noopener noreferrer">Explore Marketplace <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <div class="slide-image">
+                        <img src="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/Homepage_Hero-A-0_New-Years-Sale-24_1080x1080_01.jpg?v=1732853752814" alt="Minecraft Marketplace artwork featuring a Creeper, a cat, and fireworks" loading="lazy" decoding="async">
+                    </div>
+                </article>
+                <article class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 3" hidden>
+                    <div class="slide-copy">
+                        <p class="eyebrow"><span class="eyebrow-dot"></span> A Minecraft adventure</p>
+                        <h2>Brave the<br><span>unknown</span></h2>
+                        <p class="hero-description">Meet another side of the Minecraft universe in a story-driven dungeon adventure.</p>
+                        <a class="button button-primary" href="https://www.minecraft.net/en-us/about-dungeons-ii" target="_blank" rel="noopener noreferrer">Discover Dungeons II <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <div class="slide-image">
+                        <img src="https://www.minecraft.net/content/dam/minecraftnet/games/spicewood/key-art/Homepage_Media-Block-B-0_Dungeons-II-C673290_888x500.png" alt="Minecraft Dungeons II heroes in a snowy fantasy setting" loading="lazy" decoding="async">
+                    </div>
+                </article>
+            </div>
+            <div class="carousel-controls" aria-label="Carousel controls">
+                <button class="carousel-arrow" type="button" data-carousel-prev aria-label="Previous slide">←</button>
+                <div class="carousel-dots" role="group" aria-label="Choose a slide">
+                    <button class="carousel-dot is-active" type="button" data-carousel-to="0" aria-label="Slide 1" aria-current="true"></button>
+                    <button class="carousel-dot" type="button" data-carousel-to="1" aria-label="Slide 2"></button>
+                    <button class="carousel-dot" type="button" data-carousel-to="2" aria-label="Slide 3"></button>
+                </div>
+                <div class="block-hotbar" aria-hidden="true">
+                    <span class="hotbar-slot is-selected"><i class="hotbar-block grass-block"></i></span>
+                    <span class="hotbar-slot"><i class="hotbar-block stone-block"></i></span>
+                    <span class="hotbar-slot"><i class="hotbar-block diamond-block"></i></span>
+                </div>
+                <span class="carousel-count"><span data-carousel-current>01</span> / 03</span>
+                <button class="carousel-arrow" type="button" data-carousel-next aria-label="Next slide">→</button>
+            </div>
+        </section>
+
+        <section class="seed-lab" aria-labelledby="seed-title">
+            <div class="seed-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> Overworld tool // 01</p>
+                <h2 id="seed-title">A new world starts with a <span>seed.</span></h2>
+                <p>Roll a random number for your next Minecraft world. Keep it handy when you create a world in-game.</p>
+                <div class="seed-tags"><span>RANDOM</span><span>NUMERIC SEED</span></div>
+            </div>
+            <div class="seed-console">
+                <div class="console-topline"><span>WORLD GENERATOR</span><span class="console-light" aria-hidden="true"></span></div>
+                <output class="seed-number" id="world-seed" aria-live="polite">-482710365</output>
+                <div class="seed-actions">
+                    <button class="button button-primary" id="generate-seed" type="button">Generate seed <span aria-hidden="true">↻</span></button>
+                    <button class="button button-quiet" id="copy-seed" type="button">Copy</button>
+                </div>
+                <p class="seed-message" id="seed-message" aria-live="polite">Ready when you are.</p>
+            </div>
+            <div class="cube-stage" aria-hidden="true">
+                <div class="pixel-cube">
+                    <span class="cube-face cube-top"></span>
+                    <span class="cube-face cube-front"></span>
+                    <span class="cube-face cube-side"></span>
+                </div>
+                <span class="cube-spark spark-a"></span>
+                <span class="cube-spark spark-b"></span>
+            </div>
+        </section>
+
+        <section class="world-section" aria-labelledby="world-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow eyebrow-dark">Choose your path</p>
+                    <h2 id="world-title">What will you <span>create?</span></h2>
+                </div>
+                <p class="section-intro">Explore a few of the ways to play, then make the world your own.</p>
+            </div>
+
+            <div class="feature-grid">
+                <a class="feature-card card-build" href="./pages/about1.html">
+                    <div class="card-art"><img src="https://www.minecraft.net/content/dam/minecraftnet/community/events/cy2024/15-year-anniversary/15YA-Hub_Collectables-Carousel-H-0_15YA_414x414_01.jpg?v=1710348198463" alt="Minecraft characters standing together on a grassy hill" loading="lazy"></div>
+                    <div class="card-copy"><div><p class="card-kicker">CREATIVE MODE</p><h3>Build anything</h3></div><span class="card-arrow" aria-hidden="true">↗</span></div>
+                    <p class="card-description">Fly, gather blocks, and bring ambitious builds to life without resource limits.</p>
+                </a>
+                <a class="feature-card card-explore" href="./pages/gallery2.html">
+                    <div class="card-art"><img src="https://img.youtube.com/vi/r6Ja2ZxWbRE/maxresdefault.jpg" alt="Official Minecraft trailer showing a colorful block-built world" loading="lazy"></div>
+                    <div class="card-copy"><div><p class="card-kicker">EXPLORATION</p><h3>Find the unknown</h3></div><span class="card-arrow" aria-hidden="true">↗</span></div>
+                    <p class="card-description">Travel through changing landscapes, discover hidden places, and see what lies beyond the next ridge.</p>
+                </a>
+                <a class="feature-card card-survive" href="./pages/facts.html">
+                    <div class="card-art"><img src="https://www.minecraft.net/content/dam/minecraftnet/games/spicewood/key-art/Homepage_Media-Block-B-0_Dungeons-II-C673290_888x500.png" alt="Minecraft Dungeons II heroes in a colorful world" loading="lazy"></div>
+                    <div class="card-copy"><div><p class="card-kicker">SURVIVAL</p><h3>Make it through</h3></div><span class="card-arrow" aria-hidden="true">↗</span></div>
+                    <p class="card-description">Gather materials, craft gear, and prepare for the dangers that come out after dark.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="closing-banner" aria-label="Discover Minecraft">
+            <div class="banner-spark" aria-hidden="true">✳</div>
+            <div><p class="eyebrow">Ready to start?</p><h2>Your next world is waiting.</h2></div>
+            <a class="button button-light" href="./pages/about1.html">Learn about the game <span aria-hidden="true">→</span></a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand footer-brand" href="./index.html"><span class="brand-mark" aria-hidden="true">M</span><span class="brand-name">MINECRAFT</span></a>
+        <p>An unofficial fan-made guide to the world of Minecraft.</p>
+        <span class="footer-credit">Minecraft is a trademark of Mojang Studios. <span aria-hidden="true">✦</span></span>
+    </footer>
    
     
 
@@ -26,6 +168,5 @@
 
 
 
-     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 </body>
 </html>

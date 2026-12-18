@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft History</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --lime: #78ba43;
+            --cream: #e8e6dc;
+            --ink: #090b09;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--cream);
+            background:
+                linear-gradient(rgba(13, 18, 14, .88), rgba(13, 18, 14, .96)),
+                repeating-linear-gradient(90deg, #171b18 0 48px, #1d211d 48px 96px);
+            font-family: "Press Start 2P", "Courier New", monospace;
+            line-height: 1.8;
+        }
+
+        .pixel-header {
+            background: linear-gradient(rgba(9, 11, 9, .72), rgba(9, 11, 9, .72)),
+                linear-gradient(135deg, #3f7137 25%, #78ba43 25% 50%, #315d30 50% 75%, #213e26 75%);
+            background-size: auto, 64px 64px;
+            border-bottom: 4px solid #050705;
+        }
+
+        .brand {
+            color: #fff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero {
+            min-height: 420px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: #1b261d;
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: -8px;
+            width: 66%;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            filter: blur(3px);
+            transform: scale(1.03);
+        }
+
+        .hero::before {
+            left: -8px;
+            background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQua7UUTiQSmuo0zlnSYNre189Rkv_LmNdRyxMEZby2sA&s=10");
+            mask-image: linear-gradient(90deg, #000 0%, #000 52%, rgba(0, 0, 0, .65) 68%, transparent 100%);
+            -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 52%, rgba(0, 0, 0, .65) 68%, transparent 100%);
+        }
+
+        .hero::after {
+            right: -8px;
+            left: auto;
+            background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4wzCyyja3hkrh2v8fuWJtSdJNTsAGIIUVnzAIzic3tQ&s=10");
+            mask-image: linear-gradient(270deg, #000 0%, #000 52%, rgba(0, 0, 0, .65) 68%, transparent 100%);
+            -webkit-mask-image: linear-gradient(270deg, #000 0%, #000 52%, rgba(0, 0, 0, .65) 68%, transparent 100%);
+        }
+
+        .hero > .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        h1, h2, h3, .eyebrow {
+            text-transform: uppercase;
+            text-shadow: 3px 3px 0 #050705;
+        }
+
+        h1 {
+            max-width: 800px;
+            font-size: clamp(2.25rem, 7vw, 5rem);
+            line-height: 1.12;
+        }
+
+        .eyebrow {
+            color: #a6d96f;
+            letter-spacing: 3px;
+        }
+
+        .history-tabs {
+            border-bottom: 2px solid #050705;
+        }
+
+        .nav-tabs .nav-link {
+            border: none;
+            color: #d7ddd7;
+            font-weight: 500;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: var(--lime);
+            border-bottom: 2px solid var(--lime);
+        }
+
+        .history-panel {
+            background: #1a1f1b;
+            border: 3px solid #050705;
+            padding: 28px;
+            border-radius: 8px;
+            box-shadow: 8px 8px 0 #050705;
+        }
+
+        footer {
+            background: #090b09;
+            border-top: 4px solid #050705;
+            color: #9da49e;
+        }
+
+        @media (max-width: 767px) {
+            .hero { min-height: 360px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="pixel-header py-3">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="brand small">Minecraft History</div>
+            <span class="d-none d-sm-inline small" style="color:#d7ddd7;">Blocks · Builds · Years</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container py-5">
+                <p class="eyebrow mb-3">The story of a blocky world</p>
+                <h1 class="mb-4">Minecraft Through the Years</h1>
+                <p class="lead mb-0" style="max-width:700px;color:#d7ddd7;">
+                    From a small experimental project to a worldwide creative universe.
+                </p>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container py-lg-4">
+                <div class="text-center mb-5">
+                    <p class="eyebrow mb-2">History</p>
+                    <h2 class="mb-0">The story of Minecraft</h2>
+                </div>
+
+                <ul class="history-tabs nav nav-tabs justify-content-center mb-4" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="development-tab" data-bs-toggle="tab" data-bs-target="#development" type="button" role="tab">Development</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="bugs-tab" data-bs-toggle="tab" data-bs-target="#bugs" type="button" role="tab">Bugs</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="community-tab" data-bs-toggle="tab" data-bs-target="#community" type="button" role="tab">Community</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="legacy-tab" data-bs-toggle="tab" data-bs-target="#legacy" type="button" role="tab">Legacy</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <article class="tab-pane fade show active" id="development" role="tabpanel">
+                        <div class="history-panel">
+                            <h2 class="mb-4">Development and major updates</h2>
+                            <p>Minecraft was originally created by Swedish developer Markus "Notch" Persson in May 2009. The project initially started as a simple sandbox game inspired by <em>Infiniminer</em>. Its earliest versions, known as Classic, allowed players to place and destroy blocks, but had very limited gameplay. Over time, Minecraft received Survival Mode, crafting, multiplayer, and numerous new blocks and creatures.</p>
+                            <p>In 2010, the game entered its Alpha and later Beta development stages, introducing the Nether, weather, farming, hunger, and experience points. One of the most important milestones was <strong>Beta 1.8, also known as the Adventure Update</strong>, which introduced villages, strongholds, mineshafts, ravines, sprinting, and Creative Mode improvements.</p>
+                            <p>On November 18, 2011, Minecraft officially reached <strong>version 1.0</strong>, introducing the End dimension, the Ender Dragon, and the game's first proper ending. Version 1.2 introduced jungles and higher world generation, while 1.3 added villager trading and emeralds. The <strong>Pretty Scary Update (1.4)</strong> introduced the Wither, witches, and command blocks. The <strong>Redstone Update (1.5)</strong> expanded automated machinery, and <strong>The Update That Changed the World (1.7)</strong> added numerous biomes, including savannas, roofed forests, and mesas.</p>
+                            <p>The <strong>Bountiful Update (1.8)</strong> added ocean monuments, guardians, slime blocks, and banners. In 2014, Microsoft acquired Mojang for approximately 2.5 billion US dollars. The <strong>Combat Update (1.9)</strong> introduced shields, attack cooldowns, dual wielding, and Elytra. The <strong>Update Aquatic (1.13)</strong> transformed oceans with coral reefs, shipwrecks, dolphins, turtles, drowned, and underwater ruins.</p>
+                            <p>The <strong>Village &amp; Pillage Update (1.14)</strong> redesigned villages and introduced raids and new villager professions. In 2020, the <strong>Nether Update (1.16)</strong> overhauled the Nether with new biomes, ancient debris, Netherite, Piglins, and Hoglins. <strong>Caves &amp; Cliffs (1.17 and 1.18)</strong> introduced enormous underground caves, taller mountains, copper, axolotls, and goats. Later updates continued expanding the game: <strong>The Wild Update (1.19)</strong> added the Deep Dark, Ancient Cities, and the Warden, <strong>Trails &amp; Tales (1.20)</strong> brought archaeology, camels, cherry groves, and armor trims, and <strong>Tricky Trials (1.21)</strong> introduced Trial Chambers, the Breeze, and new combat challenges.</p>
+                        </div>
+                    </article>
+
+                    <article class="tab-pane fade" id="bugs" role="tabpanel">
+                        <div class="history-panel">
+                            <h2 class="mb-4">Unusual bugs and strange behaviour</h2>
+                            <p>Minecraft's history was not always smooth. The game became famous for unusual and sometimes game-breaking bugs. One of the most legendary examples was the <strong>Far Lands</strong>, a bizarre world-generation glitch that appeared when players travelled extremely far from the centre of their worlds. It caused terrain to distort into enormous walls and formations.</p>
+                            <p>Duplication glitches allowed players to create additional copies of valuable items through unintended game mechanics. Minecraft also experienced crashes, corrupted worlds, broken redstone contraptions, and strange mob behaviour throughout its development.</p>
+                            <p>Some bugs became so popular that players treated them as unofficial features rather than problems that needed fixing. <strong>Quasi-connectivity</strong> is one particularly interesting example: a Java Edition redstone mechanic originating from unintended behaviour that became an important part of technical Minecraft.</p>
+                        </div>
+                    </article>
+
+                    <article class="tab-pane fade" id="community" role="tabpanel">
+                        <div class="history-panel">
+                            <h2 class="mb-4">The global Minecraft community</h2>
+                            <p>The Minecraft community has played an enormous role in the game's popularity. The first official <strong>MineCon</strong> convention took place in Las Vegas in November 2011, bringing fans and developers together to celebrate the game's full release.</p>
+                            <p>Microsoft's 2014 acquisition of Mojang caused considerable discussion among players, with many wondering how the change in ownership would affect Minecraft's future. The game also became one of YouTube's biggest subjects, with creators such as CaptainSparklez, DanTDM, Stampy, and later Dream attracting millions of viewers through gameplay videos, survival series, and challenges.</p>
+                            <p>The community created famous multiplayer servers, including Hypixel, and popular minigames such as BedWars and SkyWars. In 2019, Minecraft celebrated its tenth anniversary and received attention from players and the gaming industry alike. The <strong>Dream SMP</strong> became another important multiplayer roleplay server that attracted millions of viewers.</p>
+                            <p>In 2022, the passing of Technoblade deeply affected the Minecraft community, with fans and developers paying tribute to one of its most beloved creators. Minecraft also became famous for massive community projects, including recreations of entire cities, functioning redstone computers, and enormous collaborative survival worlds.</p>
+                        </div>
+                    </article>
+
+                    <article class="tab-pane fade" id="legacy" role="tabpanel">
+                        <div class="history-panel">
+                            <h2 class="mb-4">A worldwide phenomenon</h2>
+                            <p>Today, Minecraft is much more than a simple block-building game. It has expanded across computers, consoles, and mobile devices, inspired countless modifications, custom maps, multiplayer servers, and community projects, and become one of the most recognizable video games in history.</p>
+                            <p>Its continued development, enormous creative freedom, and dedicated community have allowed it to remain popular for more than a decade. Players can explore, survive, build, automate, roleplay, learn, and share their creations with people around the world.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-4">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2 small">
+            <span style="color:#fff">MINECRAFT HISTORY</span>
+            <span>Past · Present · Future</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
